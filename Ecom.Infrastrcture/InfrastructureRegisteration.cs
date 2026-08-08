@@ -1,6 +1,6 @@
 ﻿using Ecom.Core.Entities;
 using Ecom.Core.Interfaces;
-using Ecom.infrastructure.Date;
+using Ecom.infrastructure.Data;
 using Ecom.infrastructure.Repositries;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

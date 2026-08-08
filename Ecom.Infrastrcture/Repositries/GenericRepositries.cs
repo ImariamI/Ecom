@@ -5,8 +5,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Linq.Expressions;
-using Ecom.infrastructure.Date;
 using Microsoft.EntityFrameworkCore;
+using Ecom.infrastructure.Data;
 
 namespace Ecom.infrastructure.Repositries
 {

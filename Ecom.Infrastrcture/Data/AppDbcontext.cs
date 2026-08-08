@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Ecom.infrastructure.Date
+namespace Ecom.infrastructure.Data
 {
     public class AppDbcontext : DbContext
 

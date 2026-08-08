@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Ecom.infrastructure.Date.Config
+namespace Ecom.infrastructure.Data.Config
 {
     public class CategoryConfigurations : IEntityTypeConfiguration<Category>
     {

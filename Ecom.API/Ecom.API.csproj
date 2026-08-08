@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\ClassLibrary1\Ecom.infrastructure.csproj" />
+    <ProjectReference Include="..\Ecom.Infrastrcture\Ecom.infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
