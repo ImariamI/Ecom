@@ -2,5 +2,6 @@
 {
     public interface IGenericRepositry<T>
     {
+        Task<IReadOnlyList<T>> GetAllAsync();
     }
 }
