@@ -29,5 +29,23 @@ namespace Ecom.API.Controllers
             }
                
         }
+
+        [HttpGet("get-by-id")]
+        public async Task<IActionResult> GetbyId(int id)
+        {
+            try
+            {
+                var category = await work.categoryRepositry.GetByIdAsync(id);
+                if (category == null)
+                {
+                    return BadRequest();
+                }
+                return Ok(category);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

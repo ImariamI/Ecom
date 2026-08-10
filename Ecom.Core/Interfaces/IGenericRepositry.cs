@@ -3,5 +3,6 @@
     public interface IGenericRepositry<T>
     {
         Task<IReadOnlyList<T>> GetAllAsync();
+        Task<T> GetByIdAsync(int id);
     }
 }

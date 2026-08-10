@@ -26,7 +26,13 @@ namespace Ecom.infrastructure.Repositries
         }
         public async Task<IReadOnlyList<T>> GetAllAsync()
             => await _context.Set<T>().AsNoTracking().ToListAsync();
-    
+          public async Task<T> GetByIdAsync(int id)
+        {
+            var entity = await _context.Set<T>().FindAsync(id);
+     
+          
+            return entity;
+        }
         public async Task DeleteAsync(int id)
         {
             var entity = await _context.Set<T>().FindAsync(id);
@@ -42,11 +48,7 @@ namespace Ecom.infrastructure.Repositries
             }
             return await query.ToListAsync();
         }
-        public async Task<T> GetByIdAsync(int id)
-        {
-            var entity = await _context.Set<T>().FindAsync(id);
-            return entity;
-        }
+      
         public async Task<T> GetByIdAsync(int id, params Expression<Func<T, object>>[] includes)
         {
             var query = _context.Set<T>().AsQueryable();
