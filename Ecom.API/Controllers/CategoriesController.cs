@@ -68,6 +68,26 @@ namespace Ecom.API.Controllers
                 return BadRequest(ex.Message);
             }
         }
+        [HttpPut("Update-category")]
+        public async Task<IActionResult>update(UpdateCategoryDTO updateCategoryDTO)
+        {
+            try
+            {
+                var category = new Category()
+                {
+                    Name = updateCategoryDTO.Name,
+                    Description = updateCategoryDTO.Description,
+                    Id = updateCategoryDTO.id
+                };
+                await work.categoryRepositry.UpdateAsync(category);
+                return Ok(new {massage= "Item has been updated"});
 
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        }
     }
 }
