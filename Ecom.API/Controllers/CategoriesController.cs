@@ -1,12 +1,14 @@
 ﻿using Ecom.Core.DTO;
-using Ecom.Core.Interfaces;
 using Ecom.Core.Entities.Product;
+using Ecom.Core.Interfaces;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using System.Drawing;
 
 namespace Ecom.API.Controllers
 {
-   
+
     public class CategoriesController : BaseController
     {
         public CategoriesController(IUnitOfWork work) : base(work)
@@ -19,17 +21,17 @@ namespace Ecom.API.Controllers
             try
             {
                 var categories = await work.categoryRepositry.GetAllAsync();
-                if (categories == null )
+                if (categories == null)
                 {
                     return BadRequest();
                 }
                 return Ok(categories);
             }
-            catch (Exception ex) 
-            { 
+            catch (Exception ex)
+            {
                 return BadRequest(ex.Message);
             }
-               
+
         }
 
         [HttpGet("get-by-id")]
@@ -58,10 +60,10 @@ namespace Ecom.API.Controllers
                 {
                     Name = categoryDTO.Name,
                     Description = categoryDTO.Description,
-                   
+
                 };
-                  await work.categoryRepositry.AddAsync(category);
-                  return Ok(new {message="Item has been Added"});
+                await work.categoryRepositry.AddAsync(category);
+                return Ok(new { message = "Item has been Added" });
             }
             catch (Exception ex)
             {
@@ -69,7 +71,7 @@ namespace Ecom.API.Controllers
             }
         }
         [HttpPut("Update-category")]
-        public async Task<IActionResult>update(UpdateCategoryDTO updateCategoryDTO)
+        public async Task<IActionResult> update(UpdateCategoryDTO updateCategoryDTO)
         {
             try
             {
@@ -80,14 +82,29 @@ namespace Ecom.API.Controllers
                     Id = updateCategoryDTO.id
                 };
                 await work.categoryRepositry.UpdateAsync(category);
-                return Ok(new {massage= "Item has been updated"});
+                return Ok(new { massage = "Item has been updated" });
 
             }
             catch (Exception ex)
             {
 
-                throw;
+                return BadRequest(ex.Message);
             }
+        }
+        [HttpDelete("delete-category/{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            try
+            {
+                await work.categoryRepositry.DeleteAsync(id);
+                return Ok(new { message = "Item has been deleted" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
         }
     }
 }
+    
