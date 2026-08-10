@@ -61,7 +61,7 @@ namespace Ecom.API.Controllers
             {
                 var category = mapper.Map<Category>(categoryDTO);
                 await work.categoryRepositry.AddAsync(category);
-                return Ok(new { message = "Item has been Added" });
+                return Ok(new ResponseAPI(200, "Item has been added"));
             }
             catch (Exception ex)
             {
@@ -75,7 +75,7 @@ namespace Ecom.API.Controllers
             {
                 var category = mapper.Map<Category>(updateCategoryDTO);
                 await work.categoryRepositry.UpdateAsync(category);
-                return Ok(new { massage = "Item has been updated" });
+                return Ok(new ResponseAPI(200, "Item has been updated"));
 
             }
             catch (Exception ex)
@@ -90,7 +90,7 @@ namespace Ecom.API.Controllers
             try
             {
                 await work.categoryRepositry.DeleteAsync(id);
-                return Ok(new { message = "Item has been deleted" });
+                return Ok(new ResponseAPI(200, "Item has been deleted"));
             }
             catch (Exception ex)
             {

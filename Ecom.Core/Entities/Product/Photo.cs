@@ -11,7 +11,7 @@ namespace Ecom.Core.Entities.Product
     {
         public string ImageName { get; set; }
         public int ProductID { get; set; }
-        [ForeignKey(nameof(ProductID))]
-        public virtual Product Product { get; set; }
+       // [ForeignKey(nameof(ProductID))]
+      //  public virtual Product Product { get; set; }
     }
 }
