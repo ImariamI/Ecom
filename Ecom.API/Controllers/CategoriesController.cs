@@ -1,4 +1,5 @@
-﻿using Ecom.Core.DTO;
+﻿using AutoMapper;
+using Ecom.Core.DTO;
 using Ecom.Core.Entities.Product;
 using Ecom.Core.Interfaces;
 using Microsoft.AspNetCore.Http;
@@ -11,10 +12,10 @@ namespace Ecom.API.Controllers
 
     public class CategoriesController : BaseController
     {
-        public CategoriesController(IUnitOfWork work) : base(work)
+        public CategoriesController(IUnitOfWork work, IMapper mapper) : base(work, mapper)
         {
-
         }
+
         [HttpGet("get-all")]
         public async Task<IActionResult> GetAllCategories()
         {
@@ -56,12 +57,7 @@ namespace Ecom.API.Controllers
         {
             try
             {
-                var category = new Category()
-                {
-                    Name = categoryDTO.Name,
-                    Description = categoryDTO.Description,
-
-                };
+                var category = mapper.Map<Category>(categoryDTO);
                 await work.categoryRepositry.AddAsync(category);
                 return Ok(new { message = "Item has been Added" });
             }
@@ -75,12 +71,7 @@ namespace Ecom.API.Controllers
         {
             try
             {
-                var category = new Category()
-                {
-                    Name = updateCategoryDTO.Name,
-                    Description = updateCategoryDTO.Description,
-                    Id = updateCategoryDTO.id
-                };
+                var category = mapper.Map<Category>(updateCategoryDTO);
                 await work.categoryRepositry.UpdateAsync(category);
                 return Ok(new { massage = "Item has been updated" });
 
