@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
+using Ecom.API.Helper;
 using Ecom.Core.DTO;
 using Ecom.Core.Entities.Product;
 using Ecom.Core.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using Ecom.API.Helper;
 using System.Drawing;
 
 namespace Ecom.API.Controllers
@@ -24,7 +26,7 @@ namespace Ecom.API.Controllers
                 var categories = await work.categoryRepositry.GetAllAsync();
                 if (categories == null)
                 {
-                    return BadRequest();
+                    return BadRequest(new ResponseAPI(400));
                 }
                 return Ok(categories);
             }
@@ -43,7 +45,7 @@ namespace Ecom.API.Controllers
                 var category = await work.categoryRepositry.GetByIdAsync(id);
                 if (category == null)
                 {
-                    return BadRequest();
+                    return BadRequest(new ResponseAPI(400,$"not found category id ={id}"));
                 }
                 return Ok(category);
             }
