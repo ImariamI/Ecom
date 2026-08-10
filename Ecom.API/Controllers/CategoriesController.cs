@@ -1,4 +1,6 @@
-﻿using Ecom.Core.Interfaces;
+﻿using Ecom.Core.DTO;
+using Ecom.Core.Interfaces;
+using Ecom.Core.Entities.Product;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -47,5 +49,25 @@ namespace Ecom.API.Controllers
                 return BadRequest(ex.Message);
             }
         }
+        [HttpPost("add-category")]
+        public async Task<IActionResult> AddCategory(CategoryDTO categoryDTO)
+        {
+            try
+            {
+                var category = new Category()
+                {
+                    Name = categoryDTO.Name,
+                    Description = categoryDTO.Description,
+                   
+                };
+                  await work.categoryRepositry.AddAsync(category);
+                  return Ok(new {message="Item has been Added"});
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
     }
 }
