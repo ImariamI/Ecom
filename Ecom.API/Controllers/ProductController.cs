@@ -33,5 +33,26 @@ namespace Ecom.API.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+
+        [HttpGet("get-by-id/{id}")]
+        public async Task<IActionResult>getById(int id)
+        {
+            try
+            {
+                var product = await work.productRepositry.GetByIdAsync(id, x => x.category, x => x.photos);
+                var result = mapper.Map<ProductDTO>(product);
+                if (product == null)
+                {
+                    return BadRequest(new ResponseAPI(400, $"not found product id ={id}"));
+                }
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+
+                throw;
+            }
+        }
     }
 }
