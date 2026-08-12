@@ -46,6 +46,22 @@ namespace Ecom.infrastructure.Repositries
             return true;
         }
 
+        public Task DeleteAsync(Product product)
+        {
+           
+            
+                var FindPhoto = _context.Photos.Where(p => p.ProductID == product.Id).ToList();
+                foreach (var photo in FindPhoto)
+                {
+                    imageMangementService.DeleteImageAsync(photo.ImageName);
+                }
+       
+                _context.Products.Remove(product);
+                _context.SaveChanges();
+            
+            return Task.CompletedTask;
+        }
+
         public async Task<bool> UpdateAsync(UpdateProductDTO updateProductDTO)
         {
           if(updateProductDTO == null)

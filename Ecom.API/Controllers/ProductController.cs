@@ -83,5 +83,19 @@ namespace Ecom.API.Controllers
                 return BadRequest(new ResponseAPI(400, ex.Message));
             }
         }
+        [HttpDelete("Delete-Product/{id}")]
+        public async Task<IActionResult>Delete(int id)
+        {
+            try
+            {
+                var product = await work.productRepositry.GetByIdAsync(id,x=>x.photos,x=>x.category);
+                await work.productRepositry.DeleteAsync(product);
+                return Ok(new ResponseAPI(200, "Product Deleted successfully"));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new ResponseAPI(400, ex.Message));
+            }
+        }
     }
 }
