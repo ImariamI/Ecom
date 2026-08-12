@@ -68,5 +68,20 @@ namespace Ecom.API.Controllers
                 return BadRequest(new ResponseAPI(400,ex.Message));
             }
         }
+
+        [HttpPut("Update-Product")]
+        public async Task<IActionResult>Update(UpdateProductDTO updateProductDTO)
+        {
+            try
+            {
+                await work.productRepositry.UpdateAsync(updateProductDTO);
+                return Ok(new ResponseAPI(200, "Product Updated successfully"));
+            }
+            catch (Exception ex)
+            {
+
+                return BadRequest(new ResponseAPI(400, ex.Message));
+            }
+        }
     }
 }

@@ -13,6 +13,9 @@ namespace Ecom.API.Mapping
             CreateMap<AddProductDTO,Product>()
                 .ForMember(m=>m.photos ,op=>op.Ignore())
                 .ReverseMap();
+            CreateMap<UpdateProductDTO, Product>()
+               .ForMember(m => m.photos, op => op.Ignore())
+               .ReverseMap();
         }
     }
 }

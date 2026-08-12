@@ -4,6 +4,7 @@ using Ecom.Core.Entities.Product;
 using Ecom.Core.Interfaces;
 using Ecom.Core.Servieces;
 using Ecom.infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,5 +46,33 @@ namespace Ecom.infrastructure.Repositries
             return true;
         }
 
+        public async Task<bool> UpdateAsync(UpdateProductDTO updateProductDTO)
+        {
+          if(updateProductDTO == null)
+            {
+                return false;
+            }
+          var FindProduct = await _context.Products.Include(m=>m.category).Include(m=>m.photos).FirstOrDefaultAsync(p => p.Id == updateProductDTO.Id);
+            if(FindProduct == null)
+                {
+                    return false;
+                }
+              mapper.Map(updateProductDTO, FindProduct);
+            var FindPhoto = await _context.Photos.Where(p => p.ProductID == updateProductDTO.Id).ToListAsync();
+            foreach(var photo in FindPhoto)
+            {
+            imageMangementService.DeleteImageAsync(photo.ImageName);
+            }
+            _context.Photos.RemoveRange(FindPhoto);
+            var ImagePath = await imageMangementService.AddImagesAsync(updateProductDTO.Photo, updateProductDTO.Name);
+            var photoList = ImagePath.Select(path => new Photo
+            {
+                ImageName = path,
+                ProductID = FindProduct.Id,
+            }).ToList();
+            _context.Photos.AddRange(photoList);
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }
