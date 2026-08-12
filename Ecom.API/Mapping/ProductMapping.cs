@@ -10,6 +10,9 @@ namespace Ecom.API.Mapping
         {
             CreateMap<Product,ProductDTO>().ForMember(x=>x.CategoryName,op=>op.MapFrom(src=>src.category.Name)).ReverseMap();
             CreateMap<Photo,PhotoDTO>().ReverseMap();
+            CreateMap<AddProductDTO,Product>()
+                .ForMember(m=>m.photos ,op=>op.Ignore())
+                .ReverseMap();
         }
     }
 }

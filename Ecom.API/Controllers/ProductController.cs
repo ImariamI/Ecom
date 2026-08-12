@@ -54,6 +54,19 @@ namespace Ecom.API.Controllers
                 return BadRequest(ex.Message);
             }
         }
-        []
+        [HttpPost("Add-Product")]
+        public async Task<IActionResult> AddProduct(AddProductDTO addProductDTO)
+        {
+            try
+            {
+                var product = mapper.Map<Product>(addProductDTO);
+                await work.productRepositry.AddAsync(addProductDTO);
+                return Ok(new ResponseAPI(200, "Product added successfully"));
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new ResponseAPI(400,ex.Message));
+            }
+        }
     }
 }

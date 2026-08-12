@@ -1,5 +1,6 @@
 using Ecom.API.Mapping;
 using Ecom.infrastructure;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 

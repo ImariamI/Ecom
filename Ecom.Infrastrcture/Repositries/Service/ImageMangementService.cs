@@ -39,16 +39,18 @@ namespace Ecom.infrastructure.Repositries.Service
 
                     SaveImageSrc.Add(ImageSrc);
                 }
-
-             
-
             }
-
+            return SaveImageSrc;
         }
 
-        public Task DeleteImageAsync(string src)
+        public void DeleteImageAsync(string src)
         {
-            throw new NotImplementedException();
+           var info = fileProvider.GetFileInfo(src);
+            if (info.Exists)
+            {
+                File.Delete(info.PhysicalPath);
+            }
+           
         }
     }
 }
