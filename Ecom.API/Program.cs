@@ -1,4 +1,5 @@
 using Ecom.API.Mapping;
+using Ecom.Core.Middleware;
 using Ecom.infrastructure;
 using Microsoft.Extensions.FileProviders;
 
@@ -21,6 +22,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+app.UseMiddleware<ExceptionsMiddleware>();
 app.UseStatusCodePagesWithReExecute("/errors/{0}");
 
 app.UseHttpsRedirection();
