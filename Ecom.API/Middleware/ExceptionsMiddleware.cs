@@ -31,6 +31,7 @@ namespace Ecom.Core.Middleware
         {
             try
             {
+                ApplySecurity(context);
                 if (!IsRequestAllowed(context))
                 {
                     context.Response.StatusCode = (int)HttpStatusCode.TooManyRequests;
@@ -83,6 +84,16 @@ namespace Ecom.Core.Middleware
                 memoryCache.Set(cachKey, (dateNow, 1), RateLimitTimeSpan);
                 return true;
             }
+        }
+
+        private void ApplySecurity(HttpContext context)
+        {
+            
+            context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+            context.Response.Headers["X-XSS-Protection"] = "1;mode=block";
+            context.Response.Headers["X-Frame-Options"] = "DENY";
+
+            
         }
     } 
 }
