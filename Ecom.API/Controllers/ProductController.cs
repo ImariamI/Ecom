@@ -16,17 +16,18 @@ namespace Ecom.API.Controllers
         {
         }
         [HttpGet("get-all")]
-        public async Task<IActionResult>get()
+        public async Task<IActionResult>get(string sort, int? CategoryID)
         {
             try
             {
-                var products = await work.productRepositry.GetAllAsync(x => x.category, x => x.photos);
-                var result = mapper.Map<List<ProductDTO>>(products);
+                // Task<IEnumerable<ProductDTO>> GetAllProductsAsync(string sort);
+                var products = await work.productRepositry.GetAllProductsAsync(sort, CategoryID);
+              
                 if (products == null)
                 {
                     return BadRequest(new ResponseAPI(400));
                 }
-                return Ok(result);
+                return Ok(products);
             }
             catch (Exception ex)
             {

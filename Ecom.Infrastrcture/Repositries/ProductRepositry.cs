@@ -25,6 +25,33 @@ namespace Ecom.infrastructure.Repositries
             this.imageMangementService = imageMangementService;
         }
 
+        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(string sort,int ?CategoryID)
+        {
+            var query = _context.Products.Include(p => p.category).Include(p => p.photos)
+                .AsNoTracking();
+            if (CategoryID.HasValue) query = query.Where(m => m.CategoryId == CategoryID);
+            if (!string.IsNullOrEmpty(sort))
+            {
+                switch (sort)
+                {
+                 
+                    case "priceAsn":
+                        query = query.OrderBy(p => p.NewPrice);
+                        break;
+                    case "priceDes":
+                        query = query.OrderByDescending(p => p.NewPrice);
+                        break;
+                    case "category":
+                        query = query.OrderBy(p => p.category.Name);
+                        break;
+                    default:
+                        query = query.OrderBy(p => p.Name);
+                        break;
+                }
+            }
+           var result = mapper.Map<List<ProductDTO>>( query);
+            return result;
+        }
         public async Task<bool> AddAsync(AddProductDTO productDTO)
         {
             if (productDTO == null)
