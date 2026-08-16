@@ -16,12 +16,12 @@ namespace Ecom.API.Controllers
         {
         }
         [HttpGet("get-all")]
-        public async Task<IActionResult>get(string sort, int? CategoryID)
+        public async Task<IActionResult>get(string sort, int? CategoryID,int pageSize,int pageNumber)
         {
             try
             {
                 // Task<IEnumerable<ProductDTO>> GetAllProductsAsync(string sort);
-                var products = await work.productRepositry.GetAllProductsAsync(sort, CategoryID);
+                var products = await work.productRepositry.GetAllProductsAsync(sort, CategoryID, pageSize, pageNumber);
               
                 if (products == null)
                 {

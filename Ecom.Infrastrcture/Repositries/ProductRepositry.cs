@@ -25,30 +25,24 @@ namespace Ecom.infrastructure.Repositries
             this.imageMangementService = imageMangementService;
         }
 
-        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(string sort,int ?CategoryID)
+        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(string sort,int ?CategoryID, int pageSize, int pageNumber)
         {
             var query = _context.Products.Include(p => p.category).Include(p => p.photos)
                 .AsNoTracking();
             if (CategoryID.HasValue) query = query.Where(m => m.CategoryId == CategoryID);
             if (!string.IsNullOrEmpty(sort))
             {
-                switch (sort)
+                query = sort switch
                 {
-                 
-                    case "priceAsn":
-                        query = query.OrderBy(p => p.NewPrice);
-                        break;
-                    case "priceDes":
-                        query = query.OrderByDescending(p => p.NewPrice);
-                        break;
-                    case "category":
-                        query = query.OrderBy(p => p.category.Name);
-                        break;
-                    default:
-                        query = query.OrderBy(p => p.Name);
-                        break;
-                }
+                    "priceAce" => query.OrderBy(p => p.NewPrice),
+                    "priceDce" => query.OrderByDescending(p => p.NewPrice),
+                    "category" => query.OrderBy(p => p.category.Name),
+                    _ => query.OrderBy(p => p.Name),
+                };
             }
+            pageNumber = pageNumber < 1 ? 1 : pageNumber;
+            pageSize = pageSize < 1 ? 3 : pageSize;
+            query = query.Skip(pageSize*(pageNumber-1)).Take(pageSize);
            var result = mapper.Map<List<ProductDTO>>( query);
             return result;
         }
