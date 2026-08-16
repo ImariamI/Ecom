@@ -3,6 +3,7 @@ using Ecom.Core.DTO;
 using Ecom.Core.Entities.Product;
 using Ecom.Core.Interfaces;
 using Ecom.Core.Servieces;
+using Ecom.Core.Sharing;
 using Ecom.infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -25,14 +26,14 @@ namespace Ecom.infrastructure.Repositries
             this.imageMangementService = imageMangementService;
         }
 
-        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(string sort,int ?CategoryID, int pageSize, int pageNumber)
+        public async Task<IEnumerable<ProductDTO>> GetAllProductsAsync(ProuductParams prouductParams)
         {
             var query = _context.Products.Include(p => p.category).Include(p => p.photos)
                 .AsNoTracking();
-            if (CategoryID.HasValue) query = query.Where(m => m.CategoryId == CategoryID);
-            if (!string.IsNullOrEmpty(sort))
+            if (prouductParams.CategoryID.HasValue) query = query.Where(m => m.CategoryId == prouductParams.CategoryID);
+            if (!string.IsNullOrEmpty(prouductParams.Sort))
             {
-                query = sort switch
+                query = prouductParams.Sort switch
                 {
                     "priceAce" => query.OrderBy(p => p.NewPrice),
                     "priceDce" => query.OrderByDescending(p => p.NewPrice),
@@ -40,9 +41,9 @@ namespace Ecom.infrastructure.Repositries
                     _ => query.OrderBy(p => p.Name),
                 };
             }
-            pageNumber = pageNumber < 1 ? 1 : pageNumber;
-            pageSize = pageSize < 1 ? 3 : pageSize;
-            query = query.Skip(pageSize*(pageNumber-1)).Take(pageSize);
+            //prouductParams.PageNumber = prouductParams.PageNumber < 1 ? 1 : prouductParams.PageNumber;
+           // prouductParams.PageSize = prouductParams.PageSize < 1 ? 3 : prouductParams.PageSize;
+            query = query.Skip(prouductParams.PageSize * (prouductParams.PageNumber - 1)).Take(prouductParams.PageSize);
            var result = mapper.Map<List<ProductDTO>>( query);
             return result;
         }

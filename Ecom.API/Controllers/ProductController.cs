@@ -3,6 +3,7 @@ using Ecom.API.Helper;
 using Ecom.Core.DTO;
 using Ecom.Core.Entities.Product;
 using Ecom.Core.Interfaces;
+using Ecom.Core.Sharing;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
@@ -16,12 +17,12 @@ namespace Ecom.API.Controllers
         {
         }
         [HttpGet("get-all")]
-        public async Task<IActionResult>get(string sort, int? CategoryID,int pageSize,int pageNumber)
+        public async Task<IActionResult>get([FromQuery] ProuductParams prouductParams)
         {
             try
             {
                 // Task<IEnumerable<ProductDTO>> GetAllProductsAsync(string sort);
-                var products = await work.productRepositry.GetAllProductsAsync(sort, CategoryID, pageSize, pageNumber);
+                var products = await work.productRepositry.GetAllProductsAsync(prouductParams);
               
                 if (products == null)
                 {
