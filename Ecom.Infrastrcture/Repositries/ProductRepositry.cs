@@ -6,6 +6,7 @@ using Ecom.Core.Servieces;
 using Ecom.Core.Sharing;
 using Ecom.infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +31,14 @@ namespace Ecom.infrastructure.Repositries
         {
             var query = _context.Products.Include(p => p.category).Include(p => p.photos)
                 .AsNoTracking();
+            // Filtering by Word
+            if(!string.IsNullOrEmpty(prouductParams.Search))
+            {
+                var searchWord = prouductParams.Search.Split(' ');
+                query = query.Where(p => searchWord.All(word =>
+                p.Name.ToLower().Contains(word.ToLower()) || p.Description.ToLower().Contains(word.ToLower())));
+            }
+
             if (prouductParams.CategoryID.HasValue) query = query.Where(m => m.CategoryId == prouductParams.CategoryID);
             if (!string.IsNullOrEmpty(prouductParams.Sort))
             {
