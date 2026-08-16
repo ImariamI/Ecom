@@ -41,8 +41,8 @@ namespace Ecom.infrastructure.Repositries
                     _ => query.OrderBy(p => p.Name),
                 };
             }
-            //prouductParams.PageNumber = prouductParams.PageNumber < 1 ? 1 : prouductParams.PageNumber;
-           // prouductParams.PageSize = prouductParams.PageSize < 1 ? 3 : prouductParams.PageSize;
+            prouductParams.PageNumber = prouductParams.PageNumber < 1 ? 1 : prouductParams.PageNumber;
+            prouductParams.PageSize = prouductParams.PageSize < 1 ? 3 : prouductParams.PageSize;
             query = query.Skip(prouductParams.PageSize * (prouductParams.PageNumber - 1)).Take(prouductParams.PageSize);
            var result = mapper.Map<List<ProductDTO>>( query);
             return result;

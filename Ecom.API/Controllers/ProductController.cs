@@ -28,7 +28,9 @@ namespace Ecom.API.Controllers
                 {
                     return BadRequest(new ResponseAPI(400));
                 }
-                return Ok(products);
+                var totalCount = await work.productRepositry.CountNumberOfProuductsAsync();
+               
+                return Ok(new Pagination<ProductDTO>(prouductParams.PageNumber, prouductParams.PageSize, totalCount, products.ToList()));
             }
             catch (Exception ex)
             {

@@ -65,5 +65,8 @@ namespace Ecom.infrastructure.Repositries
             _context.Entry(entity).State=EntityState.Modified;
             await _context.SaveChangesAsync();
         }
+
+        public async Task<int> CountNumberOfProuductsAsync()=>await _context.Set<T>().CountAsync();
+       
     }
 }
